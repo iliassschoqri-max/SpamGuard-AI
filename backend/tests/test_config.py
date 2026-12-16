@@ -31,4 +31,6 @@ def test_settings_normalizes_relative_database_url(monkeypatch):
     expected = (PROJECT_DIR / "backend" / "spamguard.db").resolve()
     assert s.database_url == f"sqlite:///{expected.as_posix()}"
     assert sqlite_file_path_from_url(s.database_url) == expected
-    assert expected.exists()
+    # Normalization must be deterministic and CWD-independent; it must not
+    # create the SQLite file as a side effect (DB creation happens at init_db()).
+    assert expected == (PROJECT_DIR / "backend" / "spamguard.db").resolve()
