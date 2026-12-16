@@ -1,0 +1,70 @@
+# Reproducible MLOps pipeline (DVC). Run with: dvc repro
+# Datasets are versioned separately (NLP vs URL) and every stage reads params.yaml.
+stages:
+  generate_data:
+    cmd: python -m ml.data.generate_datasets
+    deps:
+      - ml/data/generate_datasets.py
+    outs:
+      - ml/data/raw/nlp_messages.csv
+      - ml/data/raw/urls.csv
+
+  nlp_prepare:
+    cmd: python -m ml.nlp.prepare
+    deps:
+      - ml/data/raw/nlp_messages.csv
+      - ml/nlp/prepare.py
+      - ml/common/data.py
+      - params.yaml
+    outs:
+      - ml/data/processed/nlp/train.csv
+      - ml/data/processed/nlp/val.csv
+      - ml/data/processed/nlp/test.csv
+      - ml/data/processed/nlp/dataset_info.json
+
+  url_prepare:
+    cmd: python -m ml.url.prepare
+    deps:
+      - ml/data/raw/urls.csv
+      - ml/url/prepare.py
+      - backend/app/ml/url_features.py
+      - ml/common/data.py
+      - params.yaml
+    outs:
+      - ml/data/processed/url/train.csv
+      - ml/data/processed/url/val.csv
+      - ml/data/processed/url/test.csv
+      - ml/data/processed/url/dataset_info.json
+
+  nlp_train:
+    cmd: python -m ml.nlp.train
+    deps:
+      - ml/data/processed/nlp/train.csv
+      - ml/data/processed/nlp/val.csv
+      - ml/data/processed/nlp/test.csv
+      - ml/nlp/train.py
+      - ml/common/data.py
+      - ml/common/tracking.py
+      - params.yaml
+    outs:
+      - backend/app/ml/artifacts/nlp/model.joblib
+    metrics:
+      - backend/app/ml/artifacts/nlp/metrics.json:
+          cache: false
+
+  url_train:
+    cmd: python -m ml.url.train
+    deps:
+      - ml/data/processed/url/train.csv
+      - ml/data/processed/url/val.csv
+      - ml/data/processed/url/test.csv
+      - ml/url/train.py
+      - ml/common/data.py
+      - ml/common/tracking.py
+      - backend/app/ml/url_features.py
+      - params.yaml
+    outs:
+      - backend/app/ml/artifacts/url/model.joblib
+    metrics:
+      - backend/app/ml/artifacts/url/metrics.json:
+          cache: false

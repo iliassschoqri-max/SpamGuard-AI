@@ -1,0 +1,38 @@
+# Reproducible pipeline parameters (DVC + MLflow).
+nlp:
+  raw_file: ml/data/raw/nlp_messages.csv
+  processed_dir: ml/data/processed/nlp
+  artifacts_dir: backend/app/ml/artifacts/nlp
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  max_features: 5000
+  ngram_max: 2
+  min_df: 1
+  naive_bayes_alphas: [0.1, 1.0]
+  logistic_regression:
+    - {C: 1.0, max_iter: 300}
+    - {C: 5.0, max_iter: 500}
+  # Promotion targets (initial objectives, to be validated by the supervisor).
+  thresholds:
+    precision_spam: 0.95
+    recall_spam: 0.90
+    fpr_max: 0.02
+    f1_spam: 0.92
+    latency_ms_max: 50
+
+url:
+  raw_file: ml/data/raw/urls.csv
+  processed_dir: ml/data/processed/url
+  artifacts_dir: backend/app/ml/artifacts/url
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  random_forest:
+    - {n_estimators: 200, max_depth: 20, min_samples_leaf: 1}
+    - {n_estimators: 400, max_depth: null, min_samples_leaf: 1}
+  xgboost:
+    - {n_estimators: 200, max_depth: 4, learning_rate: 0.1}
+    - {n_estimators: 400, max_depth: 6, learning_rate: 0.05}
+  high_threshold: 0.70
+  low_threshold: 0.30

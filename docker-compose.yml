@@ -1,0 +1,41 @@
+# SpamGuard AI — one-command local deployment.
+#
+#   copy .env.example .env    (then edit the secrets)
+#   docker compose up --build
+#
+# Frontend: http://localhost:8080
+# API docs: http://localhost:8000/api/docs
+name: spamguard-ai
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: spamguard-ai-backend:3.2.0
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/spamguard.db
+      MLFLOW_TRACKING_URI: sqlite:////data/mlflow.db
+      FRONTEND_URL: http://localhost:8080
+    volumes:
+      - spamguard-data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: spamguard-ai-frontend:3.2.0
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  spamguard-data:

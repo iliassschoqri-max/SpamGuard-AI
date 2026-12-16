@@ -1,0 +1,34 @@
+# Version control & tooling
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Local secrets / env
+.env
+.env.*
+
+# Python
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+backend/spamguard.db
+backend/tests
+
+# Node / frontend build artifacts
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Local experiment stores & databases
+mlruns
+.mlflow
+mlflow.db
+*.db-journal
+
+# MLOps / docs (not required at runtime)
+ml/data
+docs
+dvc.yaml
+params.yaml

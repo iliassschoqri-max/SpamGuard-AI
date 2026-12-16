@@ -1,0 +1,178 @@
+schema: '2.0'
+stages:
+  generate_data:
+    cmd: python -m ml.data.generate_datasets
+    deps:
+    - path: ml/data/generate_datasets.py
+      hash: md5
+      md5: 23d675189c2b260e4dc90eae5bad94db
+      size: 11617
+    outs:
+    - path: ml/data/raw/nlp_messages.csv
+      hash: md5
+      md5: 94a7df3b8bc92c53a845266f5d54aa5b
+      size: 101457
+    - path: ml/data/raw/urls.csv
+      hash: md5
+      md5: ac84a3319a5b32ed474b103b64f4c278
+      size: 127919
+  nlp_prepare:
+    cmd: python -m ml.nlp.prepare
+    deps:
+    - path: ml/common/data.py
+      hash: md5
+      md5: c353cbb32404f7b9965867996751d700
+      size: 3870
+    - path: ml/data/raw/nlp_messages.csv
+      hash: md5
+      md5: 94a7df3b8bc92c53a845266f5d54aa5b
+      size: 101457
+    - path: ml/nlp/prepare.py
+      hash: md5
+      md5: c84f4c2d85d330c60e1f06dc0223dbd6
+      size: 2526
+    - path: params.yaml
+      hash: md5
+      md5: 3631358b210bdbd93a18241a66292061
+      size: 1097
+    outs:
+    - path: ml/data/processed/nlp/dataset_info.json
+      hash: md5
+      md5: 5473a465e7f447b4fcfcb59372e03973
+      size: 284
+    - path: ml/data/processed/nlp/test.csv
+      hash: md5
+      md5: af4e5dcdc667f9973e108a2224f39d7d
+      size: 26549
+    - path: ml/data/processed/nlp/train.csv
+      hash: md5
+      md5: 18c4f84c947a2001008893788922effd
+      size: 124495
+    - path: ml/data/processed/nlp/val.csv
+      hash: md5
+      md5: d8bb3755218c9a5668f1f50720229c36
+      size: 26579
+  url_prepare:
+    cmd: python -m ml.url.prepare
+    deps:
+    - path: backend/app/ml/url_features.py
+      hash: md5
+      md5: 1c3fa539bad085769c1eb6738d3b5196
+      size: 5420
+    - path: ml/common/data.py
+      hash: md5
+      md5: c353cbb32404f7b9965867996751d700
+      size: 3870
+    - path: ml/data/raw/urls.csv
+      hash: md5
+      md5: ac84a3319a5b32ed474b103b64f4c278
+      size: 127919
+    - path: ml/url/prepare.py
+      hash: md5
+      md5: 970df751a66ac75d8500b91e9269e811
+      size: 2333
+    - path: params.yaml
+      hash: md5
+      md5: 3631358b210bdbd93a18241a66292061
+      size: 1097
+    outs:
+    - path: ml/data/processed/url/dataset_info.json
+      hash: md5
+      md5: d113d6d3f56419447c67fc40d2bd7732
+      size: 233
+    - path: ml/data/processed/url/test.csv
+      hash: md5
+      md5: 2d2b5981b58a1ca1eb9a0e1bcc8e515d
+      size: 19210
+    - path: ml/data/processed/url/train.csv
+      hash: md5
+      md5: 8bcc1b890f7fcc806a538457a6e18e7a
+      size: 89565
+    - path: ml/data/processed/url/val.csv
+      hash: md5
+      md5: 0095db4dc87909dc1fb0fc511df4b0c6
+      size: 19166
+  nlp_train:
+    cmd: python -m ml.nlp.train
+    deps:
+    - path: ml/common/data.py
+      hash: md5
+      md5: c353cbb32404f7b9965867996751d700
+      size: 3870
+    - path: ml/common/tracking.py
+      hash: md5
+      md5: 5e1ef346ff4e52e84443d2639e65c7a5
+      size: 4081
+    - path: ml/data/processed/nlp/test.csv
+      hash: md5
+      md5: af4e5dcdc667f9973e108a2224f39d7d
+      size: 26549
+    - path: ml/data/processed/nlp/train.csv
+      hash: md5
+      md5: 18c4f84c947a2001008893788922effd
+      size: 124495
+    - path: ml/data/processed/nlp/val.csv
+      hash: md5
+      md5: d8bb3755218c9a5668f1f50720229c36
+      size: 26579
+    - path: ml/nlp/train.py
+      hash: md5
+      md5: cf1023948d6d7fe17f90c41439ff44d0
+      size: 7861
+    - path: params.yaml
+      hash: md5
+      md5: 3631358b210bdbd93a18241a66292061
+      size: 1097
+    outs:
+    - path: backend/app/ml/artifacts/nlp/metrics.json
+      hash: md5
+      md5: deefe9185d986c78fc8e047a73cde167
+      size: 5135
+    - path: backend/app/ml/artifacts/nlp/model.joblib
+      hash: md5
+      md5: 1537620bb98c4844b68bac4498d097ee
+      size: 65796
+  url_train:
+    cmd: python -m ml.url.train
+    deps:
+    - path: backend/app/ml/url_features.py
+      hash: md5
+      md5: 1c3fa539bad085769c1eb6738d3b5196
+      size: 5420
+    - path: ml/common/data.py
+      hash: md5
+      md5: c353cbb32404f7b9965867996751d700
+      size: 3870
+    - path: ml/common/tracking.py
+      hash: md5
+      md5: 5e1ef346ff4e52e84443d2639e65c7a5
+      size: 4081
+    - path: ml/data/processed/url/test.csv
+      hash: md5
+      md5: 2d2b5981b58a1ca1eb9a0e1bcc8e515d
+      size: 19210
+    - path: ml/data/processed/url/train.csv
+      hash: md5
+      md5: 8bcc1b890f7fcc806a538457a6e18e7a
+      size: 89565
+    - path: ml/data/processed/url/val.csv
+      hash: md5
+      md5: 0095db4dc87909dc1fb0fc511df4b0c6
+      size: 19166
+    - path: ml/url/train.py
+      hash: md5
+      md5: 6e3a4d597c7937b58ea2be7233610906
+      size: 8486
+    - path: params.yaml
+      hash: md5
+      md5: 3631358b210bdbd93a18241a66292061
+      size: 1097
+    outs:
+    - path: backend/app/ml/artifacts/url/metrics.json
+      hash: md5
+      md5: 2daea3168cc8beb148086d1ed1ba4852
+      size: 2910
+    - path: backend/app/ml/artifacts/url/model.joblib
+      hash: md5
+      md5: 17d119f4be4f3bd077d77a3cd424d19b
+      size: 351333

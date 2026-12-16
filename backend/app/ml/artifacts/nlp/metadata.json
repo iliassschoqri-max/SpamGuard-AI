@@ -1,0 +1,63 @@
+{
+  "name": "spamguard-nlp-classifier",
+  "version": "20261215T150320",
+  "stage": "champion",
+  "run_id": "c75e40cbb6e24240b11fd2edabffd2be",
+  "dataset_version": "08ebac209673",
+  "labels": [
+    "HAM",
+    "SPAM"
+  ],
+  "algorithm": "logistic_regression",
+  "config": {
+    "C": 5.0,
+    "max_iter": 500
+  },
+  "val_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "tp": 75,
+    "fp": 0,
+    "tn": 49,
+    "fn": 0
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "tp": 74,
+    "fp": 0,
+    "tn": 50,
+    "fn": 0
+  },
+  "test_per_channel": {
+    "email_accuracy": 1.0,
+    "email_precision": 1.0,
+    "email_recall": 1.0,
+    "email_f1": 1.0,
+    "email_fpr": 0.0,
+    "email_tp": 41,
+    "email_fp": 0,
+    "email_tn": 23,
+    "email_fn": 0,
+    "sms_accuracy": 1.0,
+    "sms_precision": 1.0,
+    "sms_recall": 1.0,
+    "sms_f1": 1.0,
+    "sms_fpr": 0.0,
+    "sms_tp": 33,
+    "sms_fp": 0,
+    "sms_tn": 27,
+    "sms_fn": 0
+  },
+  "trained_at": "20261215T150320",
+  "registry": {
+    "uri": "models:/m-534442dc4a9c46a0973d1cb55b36e8ae",
+    "version": ""
+  }
+}

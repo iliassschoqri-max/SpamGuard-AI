@@ -1,0 +1,132 @@
+{
+  "dataset_version": "37641ad0f591",
+  "candidates": [
+    {
+      "algorithm": "random_forest",
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_leaf": 1
+      },
+      "run_id": "2a826b2619964cdfbc08f3c58158a0cd",
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 198,
+        "fp": 0,
+        "tn": 173,
+        "fn": 0
+      },
+      "latency_ms": 55.768
+    },
+    {
+      "algorithm": "random_forest",
+      "config": {
+        "n_estimators": 400,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "run_id": "5049028726a9487f9c9ae757825ca74a",
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 198,
+        "fp": 0,
+        "tn": 173,
+        "fn": 0
+      },
+      "latency_ms": 82.701
+    },
+    {
+      "algorithm": "xgboost",
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "run_id": "fc68755a125f4d13932902931501a3c0",
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 198,
+        "fp": 0,
+        "tn": 173,
+        "fn": 0
+      },
+      "latency_ms": 0.885
+    },
+    {
+      "algorithm": "xgboost",
+      "config": {
+        "n_estimators": 400,
+        "max_depth": 6,
+        "learning_rate": 0.05
+      },
+      "run_id": "88828d55b1ac4b65aa6afc30f11ec864",
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 198,
+        "fp": 0,
+        "tn": 173,
+        "fn": 0
+      },
+      "latency_ms": 0.909
+    }
+  ],
+  "champion": {
+    "name": "spamguard-url-classifier",
+    "version": "20261215T150441",
+    "stage": "champion",
+    "run_id": "2a826b2619964cdfbc08f3c58158a0cd",
+    "dataset_version": "37641ad0f591",
+    "labels": [
+      "LEGITIMATE",
+      "PHISHING"
+    ],
+    "high_threshold": 0.7,
+    "low_threshold": 0.3,
+    "algorithm": "random_forest",
+    "config": {
+      "n_estimators": 200,
+      "max_depth": 20,
+      "min_samples_leaf": 1
+    },
+    "val_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp": 198,
+      "fp": 0,
+      "tn": 173,
+      "fn": 0
+    },
+    "test_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp": 199,
+      "fp": 0,
+      "tn": 173,
+      "fn": 0
+    },
+    "test_latency_ms": 47.882,
+    "trained_at": "20261215T150441"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "spamguard-url-classifier",
+  "version": "20261215T150441",
+  "stage": "champion",
+  "run_id": "2a826b2619964cdfbc08f3c58158a0cd",
+  "dataset_version": "37641ad0f591",
+  "labels": [
+    "LEGITIMATE",
+    "PHISHING"
+  ],
+  "high_threshold": 0.7,
+  "low_threshold": 0.3,
+  "algorithm": "random_forest",
+  "config": {
+    "n_estimators": 200,
+    "max_depth": 20,
+    "min_samples_leaf": 1
+  },
+  "val_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "tp": 198,
+    "fp": 0,
+    "tn": 173,
+    "fn": 0
+  },
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "tp": 199,
+    "fp": 0,
+    "tn": 173,
+    "fn": 0
+  },
+  "test_latency_ms": 47.882,
+  "trained_at": "20261215T150441",
+  "registry": {
+    "uri": "models:/m-af97483bb0424147ada7a3babaa6b20a",
+    "version": ""
+  }
+}

@@ -221,3 +221,45 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --------------------------------------------------------------------------- #
+# SpamGuard AI — project specific
+# --------------------------------------------------------------------------- #
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local databases & experiment stores
+backend/spamguard.db
+backend/spamguard.db-journal
+backend/tests/test_spamguard.db
+backend/tests/test_spamguard.db-journal
+mlflow.db
+mlflow.db-journal
+mlruns/
+.mlflow/
+
+# DVC cache / temp
+.dvc/cache/
+.dvc/tmp/
+.dvc/plots/
+*.dvc.tmp
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+backend/.env
+frontend/.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("spamguard_theme") === "light") {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.classList.add("light");
+          }
+        } catch (error) {
+          /* ignore storage access errors */
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="SpamGuard AI — détection des spams, SMS/emails suspects et analyse des liens par Machine Learning."
+    />
+    <title>SpamGuard AI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

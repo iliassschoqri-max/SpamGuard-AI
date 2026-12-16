@@ -1,0 +1,222 @@
+{
+  "dataset_version": "08ebac209673",
+  "candidates": [
+    {
+      "algorithm": "naive_bayes",
+      "config": {
+        "alpha": 0.1
+      },
+      "run_id": "210e85c8f75f4e7fbc2dc3bf71399e95",
+      "val_metrics": {
+        "accuracy": 0.9839,
+        "precision": 0.974,
+        "recall": 1.0,
+        "f1": 0.9868,
+        "fpr": 0.0408,
+        "tp": 75,
+        "fp": 2,
+        "tn": 47,
+        "fn": 0
+      },
+      "per_channel": {
+        "email_accuracy": 1.0,
+        "email_precision": 1.0,
+        "email_recall": 1.0,
+        "email_f1": 1.0,
+        "email_fpr": 0.0,
+        "email_tp": 32,
+        "email_fp": 0,
+        "email_tn": 25,
+        "email_fn": 0,
+        "sms_accuracy": 0.9701,
+        "sms_precision": 0.9556,
+        "sms_recall": 1.0,
+        "sms_f1": 0.9773,
+        "sms_fpr": 0.0833,
+        "sms_tp": 43,
+        "sms_fp": 2,
+        "sms_tn": 22,
+        "sms_fn": 0
+      },
+      "latency_ms": 0.947
+    },
+    {
+      "algorithm": "naive_bayes",
+      "config": {
+        "alpha": 1.0
+      },
+      "run_id": "279047e148fe4454b809d95d22b32ad8",
+      "val_metrics": {
+        "accuracy": 0.9839,
+        "precision": 0.974,
+        "recall": 1.0,
+        "f1": 0.9868,
+        "fpr": 0.0408,
+        "tp": 75,
+        "fp": 2,
+        "tn": 47,
+        "fn": 0
+      },
+      "per_channel": {
+        "email_accuracy": 1.0,
+        "email_precision": 1.0,
+        "email_recall": 1.0,
+        "email_f1": 1.0,
+        "email_fpr": 0.0,
+        "email_tp": 32,
+        "email_fp": 0,
+        "email_tn": 25,
+        "email_fn": 0,
+        "sms_accuracy": 0.9701,
+        "sms_precision": 0.9556,
+        "sms_recall": 1.0,
+        "sms_f1": 0.9773,
+        "sms_fpr": 0.0833,
+        "sms_tp": 43,
+        "sms_fp": 2,
+        "sms_tn": 22,
+        "sms_fn": 0
+      },
+      "latency_ms": 0.761
+    },
+    {
+      "algorithm": "logistic_regression",
+      "config": {
+        "C": 1.0,
+        "max_iter": 300
+      },
+      "run_id": "4ffb64e3213e43c6b5b2672a28fac50a",
+      "val_metrics": {
+        "accuracy": 0.9839,
+        "precision": 0.974,
+        "recall": 1.0,
+        "f1": 0.9868,
+        "fpr": 0.0408,
+        "tp": 75,
+        "fp": 2,
+        "tn": 47,
+        "fn": 0
+      },
+      "per_channel": {
+        "email_accuracy": 1.0,
+        "email_precision": 1.0,
+        "email_recall": 1.0,
+        "email_f1": 1.0,
+        "email_fpr": 0.0,
+        "email_tp": 32,
+        "email_fp": 0,
+        "email_tn": 25,
+        "email_fn": 0,
+        "sms_accuracy": 0.9701,
+        "sms_precision": 0.9556,
+        "sms_recall": 1.0,
+        "sms_f1": 0.9773,
+        "sms_fpr": 0.0833,
+        "sms_tp": 43,
+        "sms_fp": 2,
+        "sms_tn": 22,
+        "sms_fn": 0
+      },
+      "latency_ms": 0.8
+    },
+    {
+      "algorithm": "logistic_regression",
+      "config": {
+        "C": 5.0,
+        "max_iter": 500
+      },
+      "run_id": "c75e40cbb6e24240b11fd2edabffd2be",
+      "val_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 75,
+        "fp": 0,
+        "tn": 49,
+        "fn": 0
+      },
+      "per_channel": {
+        "email_accuracy": 1.0,
+        "email_precision": 1.0,
+        "email_recall": 1.0,
+        "email_f1": 1.0,
+        "email_fpr": 0.0,
+        "email_tp": 32,
+        "email_fp": 0,
+        "email_tn": 25,
+        "email_fn": 0,
+        "sms_accuracy": 1.0,
+        "sms_precision": 1.0,
+        "sms_recall": 1.0,
+        "sms_f1": 1.0,
+        "sms_fpr": 0.0,
+        "sms_tp": 43,
+        "sms_fp": 0,
+        "sms_tn": 24,
+        "sms_fn": 0
+      },
+      "latency_ms": 0.783
+    }
+  ],
+  "champion": {
+    "name": "spamguard-nlp-classifier",
+    "version": "20261215T150320",
+    "stage": "champion",
+    "run_id": "c75e40cbb6e24240b11fd2edabffd2be",
+    "dataset_version": "08ebac209673",
+    "labels": [
+      "HAM",
+      "SPAM"
+    ],
+    "algorithm": "logistic_regression",
+    "config": {
+      "C": 5.0,
+      "max_iter": 500
+    },
+    "val_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp": 75,
+      "fp": 0,
+      "tn": 49,
+      "fn": 0
+    },
+    "test_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "tp": 74,
+      "fp": 0,
+      "tn": 50,
+      "fn": 0
+    },
+    "test_per_channel": {
+      "email_accuracy": 1.0,
+      "email_precision": 1.0,
+      "email_recall": 1.0,
+      "email_f1": 1.0,
+      "email_fpr": 0.0,
+      "email_tp": 41,
+      "email_fp": 0,
+      "email_tn": 23,
+      "email_fn": 0,
+      "sms_accuracy": 1.0,
+      "sms_precision": 1.0,
+      "sms_recall": 1.0,
+      "sms_f1": 1.0,
+      "sms_fpr": 0.0,
+      "sms_tp": 33,
+      "sms_fp": 0,
+      "sms_tn": 27,
+      "sms_fn": 0
+    },
+    "trained_at": "20261215T150320"
+  }
+}
